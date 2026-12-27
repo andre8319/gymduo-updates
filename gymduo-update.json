@@ -1,9 +1,9 @@
 {
-  "apkUrl": "https://github.com/andre8319/gymduo-updates/releases/download/v1.40/GymDuo.apk",
-  "versionCode": 40,
-  "releaseNotes": "Correzione mirata del carosello durante l’allenamento, senza redesign.\n\nIl contenitore della sessione e il carosello restano collegati alla pagina durante gli aggiornamenti. Le miniature e le animazioni già caricate vengono conservate; nessun centraggio su render di sincronizzazione o aggiornamenti del timer. L’esercizio selezionato viene portato in vista solo al cambio effettivo, senza interferire con un trascinamento in corso.\n\nScorrimento touch nativo separato dal tap; un trascinamento non seleziona miniature. Swipe di cambio esercizio limitato alla zona principale. I controlli precedente/successivo conservano ora la scadenza assoluta del recupero, come la selezione dalle miniature. Serie, carichi, bozze e inizio sessione conservati.\n\nTest con14 esercizi e animazioni già integrate, esercizio senza media, touch Chromium durante render ripetuti, miniature lontane, tap/drag/swipe, identità immagini/animazioni, recupero/riapertura e sincronizzazione Firebase emulata fra due client. Nessun test fisico sullo Xiaomi. Stesso package e certificato; build40.\r\n",
-  "sha256": "fedea65913e6d05149bb250d35e9b59eccb2c9a31e5ac76e0855058062334e8f",
+  "apkUrl": "https://github.com/andre8319/gymduo-updates/releases/download/v1.41/GymDuo.apk",
+  "versionCode": 41,
+  "releaseNotes": "GymDuo 1.41\n\n• Ripetizioni e carico proposti per ogni serie in base alla seduta precedente.\n• Tocca una serie registrata per correggerla o eliminarla. Dopo l’ultima puoi aggiungere una serie extra.\n• Indicazione di fine esercizio e passaggio al prossimo. Nei circuiti è indicata anche la fine del singolo passaggio.\n• Schermata più compatta e nome dei piegamenti corretto.",
+  "sha256": "d4c29feddeb6e7e8195c4f49c285a285b3fda4b089877852bd440085eb3510b5",
   "applicationId": "it.gymduo.app",
-  "versionName": "1.40",
-  "apkApiUrl": "https://api.github.com/repos/andre8319/gymduo-updates/releases/assets/793012363"
+  "versionName": "1.41",
+  "apkApiUrl": "https://api.github.com/repos/andre8319/gymduo-updates/releases/assets/953790275"
 }
