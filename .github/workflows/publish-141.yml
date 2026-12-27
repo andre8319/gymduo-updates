@@ -1,0 +1,38 @@
+name: GymDuo 1.41 release
+on:
+  push:
+    branches: ['publish/v1.41']
+permissions:
+  contents: write
+concurrency: gymduo-public-release
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check APK and publish verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo 'd4c29feddeb6e7e8195c4f49c285a285b3fda4b089877852bd440085eb3510b5  GymDuo.apk' | sha256sum -c -
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs GymDuo.apk > "$RUNNER_TEMP/cert"
+          grep -F 'Signer #1 certificate SHA-256 digest: cf55d2684467055ec42f7ff50d947b3e6f27ac5966c5651264bf049dabcc8056' "$RUNNER_TEMP/cert"
+          test "$(gh api repos/$GITHUB_REPOSITORY/releases/latest --jq .tag_name)" = 'v1.40'
+          jq -r .releaseNotes release.json > "$RUNNER_TEMP/notes"
+          gh release create v1.41 GymDuo.apk --draft --target 38f57c6952b5690c2b321ee9278f3e5a2be116b5 --title 'GymDuo 1.41' --notes-file "$RUNNER_TEMP/notes"
+          url=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]|select(.tag_name=="v1.41" and .draft)|.assets[]|select(.name=="GymDuo.apk")|.url')
+          [[ "$url" =~ ^https://api.github.com/repos/andre8319/gymduo-updates/releases/assets/[0-9]+$ ]]
+          jq --arg url "$url" '.apkApiUrl=$url' release.json > gymduo-update.json
+          gh release upload v1.41 gymduo-update.json
+          gh release download v1.41 -D "$RUNNER_TEMP/check"
+          cmp GymDuo.apk "$RUNNER_TEMP/check/GymDuo.apk"
+          cmp gymduo-update.json "$RUNNER_TEMP/check/gymduo-update.json"
+          gh release edit v1.41 --draft=false --latest
+          echo "APK_URL=$url"
+          curl -fsSL --retry 4 --retry-all-errors 'https://github.com/andre8319/gymduo-updates/releases/download/v1.41/GymDuo.apk' -o "$RUNNER_TEMP/public.apk"
+          cmp GymDuo.apk "$RUNNER_TEMP/public.apk"
+          curl -fsSL --retry 4 --retry-all-errors 'https://github.com/andre8319/gymduo-updates/releases/latest/download/gymduo-update.json' | cmp gymduo-update.json -

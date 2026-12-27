@@ -1,0 +1,8 @@
+{
+  "apkUrl": "https://github.com/andre8319/gymduo-updates/releases/download/v1.41/GymDuo.apk",
+  "versionCode": 41,
+  "releaseNotes": "GymDuo 1.41\n\n• Ripetizioni e carico proposti per ogni serie in base alla seduta precedente.\n• Tocca una serie registrata per correggerla o eliminarla. Dopo l’ultima puoi aggiungere una serie extra.\n• Indicazione di fine esercizio e passaggio al prossimo. Nei circuiti è indicata anche la fine del singolo passaggio.\n• Schermata più compatta e nome dei piegamenti corretto.",
+  "sha256": "d4c29feddeb6e7e8195c4f49c285a285b3fda4b089877852bd440085eb3510b5",
+  "applicationId": "it.gymduo.app",
+  "versionName": "1.41"
+}
