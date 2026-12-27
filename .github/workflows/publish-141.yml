@@ -18,10 +18,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          ls "$ANDROID_HOME/build-tools"
+          if [ ! -x "$ANDROID_HOME/build-tools/35.0.1/apksigner" ]; then sdkmanager "build-tools;35.0.1" >/dev/null; fi
           echo 'd4c29feddeb6e7e8195c4f49c285a285b3fda4b089877852bd440085eb3510b5  GymDuo.apk' | sha256sum -c -
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs GymDuo.apk > "$RUNNER_TEMP/cert"
-          grep -F 'Signer #1 certificate SHA-256 digest: cf55d2684467055ec42f7ff50d947b3e6f27ac5966c5651264bf049dabcc8056' "$RUNNER_TEMP/cert"
-          test "$(gh api repos/$GITHUB_REPOSITORY/releases/latest --jq .tag_name)" = 'v1.40'
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose --print-certs GymDuo.apk | tee "$RUNNER_TEMP/cert"
+          grep -F 'SHA-256 digest: cf55d2684467055ec42f7ff50d947b3e6f27ac5966c5651264bf049dabcc8056' "$RUNNER_TEMP/cert"
+          latest=$(gh api repos/$GITHUB_REPOSITORY/releases/latest --jq .tag_name)
+          echo "Latest: $latest"
+          test "$latest" = 'v1.40'
           jq -r .releaseNotes release.json > "$RUNNER_TEMP/notes"
           gh release create v1.41 GymDuo.apk --draft --target 38f57c6952b5690c2b321ee9278f3e5a2be116b5 --title 'GymDuo 1.41' --notes-file "$RUNNER_TEMP/notes"
           url=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]|select(.tag_name=="v1.41" and .draft)|.assets[]|select(.name=="GymDuo.apk")|.url')
